@@ -37,3 +37,25 @@
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gallery-grid{grid-template-columns:1fr}}
+
+/* v6: photo-based voting results. Existing voting and upload styles remain unchanged. */
+.results-photo-section{margin-top:25px}
+.result-photo-summary{color:#777a74;font-size:12px;margin:0 0 18px;line-height:1.6}
+.results-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.result-photo-card{background:#fff;border:1px solid #e6e7e2;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.result-photo-top{border-color:#c1c4bb}
+.result-photo-image{position:relative;aspect-ratio:4/3;width:100%;border:0;padding:0;background:#eaeae6;display:block;overflow:hidden;text-align:left}
+.result-photo-image img{height:100%;width:100%;object-fit:contain;transition:transform .2s}
+.result-photo-image:hover img{transform:scale(1.025)}
+.result-photo-rank{position:absolute;left:11px;top:11px;background:#212321;color:white;font-size:12px;font-weight:700;padding:8px 12px}
+.result-photo-top .result-photo-rank{background:#41453f}
+.result-photo-zoom{position:absolute;right:9px;bottom:9px;background:#fdfdfbe8;padding:6px 9px;display:flex;gap:6px;align-items:center;font-size:11px;color:#242723}
+.result-photo-info{padding:15px 14px 17px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.result-photo-info h3{font-size:15px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;margin:0}
+.result-photo-info strong{margin-top:auto;font-size:25px;line-height:1.2;font-weight:650}
+.result-photo-info strong small{font-size:12px;font-weight:500;margin-left:3px;color:#6b6e67}
+.result-photo-own,.result-photo-owner{color:#72746f;font-size:11px}
+.result-photo-missing{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:12px;color:#777b74;text-align:center;padding:10px}
+@media(max-width:1100px){.results-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.results-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result-photo-image{aspect-ratio:1/1.1}.result-photo-info{padding:12px 10px 14px}.result-photo-info h3{font-size:13px}.result-photo-info strong{font-size:21px}.result-photo-rank{left:7px;top:7px;padding:6px 9px;font-size:11px}.result-photo-zoom{right:5px;bottom:5px}}
+@media(max-width:360px){.results-photo-grid{grid-template-columns:1fr}}
