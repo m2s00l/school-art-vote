@@ -84,3 +84,15 @@ npm run dev
 - `supabase/migrations/20261125_v4.sql` — DB 추가 테이블/투표 트랜잭션
 - `supabase/functions/art-api/index.ts` — 로그인·업로드·투표·관리자 API
 - `.github/workflows/deploy.yml` — GitHub Pages 자동 배포
+
+## v5 변경: 학생이 스스로 제출 취소·재투표
+
+- **기존 작품이나 다른 학생의 투표를 건드리지 않습니다.** 새 SQL 함수는 실행할 때가 아니라 학생 본인이 실제로 `제출 취소`를 누를 때만 그 학생의 기존 표와 제출 완료 표시를 원자적으로 삭제합니다.
+- `settings.phase = 'voting'`일 때만 취소할 수 있습니다. 마감(`closed`) 또는 결과 공개(`results`) 이후에는 취소 불가합니다.
+- **필수 적용 순서** (기존 v4는 유지):
+  1. Supabase SQL Editor에서 `supabase/migrations/20261201_student_revote.sql`을 실행합니다.
+  2. Supabase **Edge Functions → art-api → Code → index.ts**에 `supabase/functions/art-api/index.ts` 전체 코드를 붙여넣고 **Deploy updates**를 누릅니다. Verify JWT는 현재 프로젝트의 자체 세션 설정을 유지합니다.
+  3. GitHub 저장소의 프론트엔드 파일을 v5 파일로 교체하고 기존 GitHub Pages 배포 워크플로를 실행합니다.
+- 학생 사용: 투표하기 / 내 투표 확인 화면의 **제출 취소 · 재투표** → 확인 → 다시 작품 선택 → **최종 투표 제출**.
+- 취소 직후 아직 재제출하지 않았다면 그 학생의 투표는 집계에 포함되지 않고 참여 현황도 미완료로 표시됩니다.
+- 기존 학생 계정은 학번·이름만으로 로그인하므로 사칭 가능성이 있습니다. 이것은 이 버전에서 바꾸지 않은 기존 운영상의 한계입니다.

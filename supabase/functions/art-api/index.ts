@@ -177,6 +177,13 @@ async function handle(req: Request, origin: string) {
     ok(await db.rpc('submit_art_ballot',{p_student:studentId,p_ballot:ballot}));
     return {success:true};
   }
+  if (action === 'cancel-submission') {
+    const studentId = requireStudent(a);
+    // SQL checks the voting phase and atomically removes only this student's ballot.
+    // Never accept a student ID from the browser for this operation.
+    ok(await db.rpc('cancel_art_ballot', {p_student: studentId}));
+    return {success:true};
+  }
   if (action === 'phase') {
     requireAdmin(a);
     const phase = phaseToDb(String(body.phase));
