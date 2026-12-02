@@ -43,3 +43,20 @@
 .results-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0 24px; }
 .results-actions p { margin:0; color:#666; font-size:13px; }
 @media (max-width:700px) { .result-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .results-actions { align-items:flex-start; flex-direction:column; } }
+
+/* v9: submitted students and administrators see ranked artwork photographs. */
+.result-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:24px 0 36px}
+.result-photo-card{min-width:0;background:#fff;border:1px solid #e6e6e2;overflow:hidden}
+.result-photo-button{position:relative;border:0;background:#efefeb;display:block;padding:0;width:100%;aspect-ratio:4/3;overflow:hidden;text-align:center}
+.result-photo-button img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.result-photo-button:hover:not(:disabled) img{transform:scale(1.035)}
+.result-photo-button:disabled{opacity:1;cursor:default}
+.result-photo-rank{position:absolute;top:12px;left:12px;background:#242622;color:#fff;font-size:13px;font-weight:700;padding:8px 12px}
+.result-photo-zoom{position:absolute;bottom:12px;right:12px;background:#ffffffed;color:#242622;font-size:11px;padding:8px 10px;display:flex;gap:6px;align-items:center}
+.result-photo-missing{display:flex;height:100%;align-items:center;justify-content:center;gap:8px;flex-direction:column;color:#848680;font-size:12px}
+.result-photo-info{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 14px;min-height:70px}
+.result-photo-info h3{margin:0;font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.result-photo-info strong{white-space:nowrap;font-size:18px}
+.result-my-art{display:inline-block;margin-top:6px;font-size:11px;color:#555;border:1px solid #ddd;padding:3px 6px}
+@media(max-width:850px){.result-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.result-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result-photo-rank{font-size:11px;padding:6px 9px;top:7px;left:7px}.result-photo-zoom{font-size:10px;padding:5px;right:6px;bottom:6px}.result-photo-info{padding:11px 9px;align-items:flex-start;flex-direction:column;gap:6px}.result-photo-info h3{font-size:12px}.result-photo-info strong{font-size:16px}}
