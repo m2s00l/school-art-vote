@@ -31,5 +31,6 @@ export type Snapshot = {
  submitted:boolean;
  myVotes: Record<number,string[]>;
  rankings?: Record<number,{id:string;points:number}[]>;
+ participation?: {totalStudents:number;submittedStudents:number;totalVotes:number};
  students:{id:string;name:string;nickname:string;submitted:boolean}[];
 };
